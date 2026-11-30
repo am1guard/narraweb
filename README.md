@@ -28,6 +28,10 @@ npm run preview    # dist/ klasörünü sunar
 | `screensReady` | Uygulama ekran görüntüleri eklenince `true` yapılır (aşağıya bakın). |
 | `lastUpdated` | Gizlilik politikası ve kullanım şartlarının yürürlük tarihi (YYYY-MM-DD). |
 
+### Fiyat, puan, Discord ve minimum iOS: `src/data/store.json`
+
+Sayfadaki fiyat, App Store puanı, Discord üye sayısı ve minimum iOS sürümü `npm run store` (`scripts/fetch-store-data.mjs`) ile çekilip `src/data/store.json` dosyasına yazılır; dosya depoya girer, derleme internete çıkmaz, ziyaretçinin tarayıcısı Apple'a ya da Discord'a istek atmaz. Fiyat her dilin ana mağazasından gelir (tr Türkiye, de Almanya, pt Brezilya, zh-Hant Tayvan; fa ve la ABD) ve Apple'ın o mağaza için yazdığı biçimde gösterilir; Tayvan gibi çıplak "$" yazılan para birimleri "NT$" olur. App Store puanı o mağazada en az 20 değerlendirme olunca kendiliğinden görünür (`MIN_RATINGS`, `src/lib/store.ts`); Discord sayısı yüzlüğe aşağı yuvarlanır ve "geliştiricinin Discord topluluğu" diye anılır (sunucu RPGPlayer ile ortaktır). Fiyat değişince ya da sayıları tazelemek için `npm run store` çalıştırıp dosyayı gönderin.
+
 ### App Store bağlantısını ayarlama
 
 Uygulama yayımlanınca `appStoreUrl` alanına `https://apps.apple.com/app/id<KİMLİK>` ve `appStoreId` alanına yalnız sayıyı yazın, sonra değişikliği gönderin. Giriş bölümündeki ve son bölümdeki düğmeler kendiliğinden "App Store'dan İndir" bağlantısına döner, JSON-LD'ye indirme adresi eklenir.
@@ -110,26 +114,29 @@ Hareket dili `src/styles/motion.css` ve `src/scripts/motion.ts` içindedir (bile
 
 - Sayfa geçişleri: `@view-transition { navigation: auto; }`; logo, üst çubuk araçları, Narra ve alt bilgideki Narra paylaşılan öğe (`data-vt`). Ekranda olmayan öğenin adı geçişte kaldırılır (`<head>` içindeki küçük betik), uçarak gelmez.
 - Tema: düğmeden açılan dairesel maske (View Transitions), desteklenmezse ve sistem teması değişince 300 ms renk geçişi.
-- Kaydırma: `[data-rise]` öğeleri `animation-timeline: view()` ile belirir; desteklemeyen tarayıcıda IntersectionObserver bir kez `.is-in` ekler. `[data-seq]` kapsayıcıları (zaman çizelgesi, oyun içi sahne, Dosyalar yolu, dil çipleri, kayıt kartları, mod katmanları, widget, son bölüm) görünüme girince bir kez oynar.
+- Kaydırma: `[data-rise]` öğeleri `animation-timeline: view()` ile belirir; desteklemeyen tarayıcıda IntersectionObserver bir kez `.is-in` ekler. `[data-seq]` kapsayıcıları (zaman çizelgesi, oyun içi sahne, Dosyalar yolu, dil çipleri, kayıt kartları, mod katmanları, widget, son bölüm) görünüme girer girmez bir kez oynar (kutu boş beklemez).
+- Narra'nın bölüm kutuları (`Say.astro`) daktilo gibi yazılır ama hiçbir zaman boş ya da yarım kalmaz: kutunun ilk pikseli göründüğü anda beklemeden başlar, satır ne kadar uzun olursa olsun en çok ~1,1 sn sürer (uzun satırda her adımda birkaç harf), hızlı kaydırmada ya da kutu ekrandan çıkınca satırın tamamı hemen görünür. Hero'daki satırlar da en çok ~1,2 sn sürer.
+- Kelime kelime yükselen başlık (`RevealTitle.astro`): kelimeler varsayılan olarak görünürdür, yalnız animasyon onları gizler ve animasyonu çalıştıran sınıf en uzun gecikmeden sonra (2,6 sn) kaldırılır; animasyon hiç çalışmasa da başlık görünür kalır.
 - Sonsuz döngüler (`.loop`, `.float`) bulundukları bölüm (`[data-loop]`) ekran dışındayken durur.
-- Giriş (`Hero.astro`): solda başlık (uygulamanın `help.about.tagline` metni; "Ren'Py" kelimesi lavanta vurguda, `RevealTitle`'ın `accent` özelliği; Almanca, Rusça, Çekçe, Vietnamca gibi uzun başlıklar daha küçük `clamp` ile), Discord düğmesi ve "Yakında App Store'da" notu (App Store bağlantısı girilince App Store düğmesi birincil olur), uyumluluk notu; sağda kitabıyla süzülen Narra ve yanında küçük "NARRA" satırı (`DialogueBox` `variant="whisper"`: tıklayınca ya da ok düğmesiyle sıradaki satır gelir, son satır Bölüm I'e götürür; bütün satırlar HTML'de durur). Arka planda gece kasabası ve ay; sağdan sola dillerde sahne aynalanır, ay Narra'nın tarafına geçer. Altta sahneyi saran bulut şeridi: üç katman, ay ışığıyla üstten aydınlanan, kenarı dalgalı bulutlar; çok yavaş kayar (120-240 sn), alt kenarı sonraki bölüme solar.
+- Giriş (`Hero.astro`): solda başlık (uygulamanın `help.about.tagline` metni; "Ren'Py" kelimesi lavanta vurguda, `RevealTitle`'ın `accent` özelliği; Almanca, Rusça, Çekçe, Vietnamca gibi uzun başlıklar daha küçük `clamp` ile), fiyat satırı ("₺249,99, tek seferlik satın alma" ve "bütün özellikler dahil, abonelik yalnız animasyonlu temalar" notu), App Store ve Discord düğmeleri, sosyal kanıt satırı (eşiği geçince App Store puanı, Discord üye sayısı), uyumluluk notu; sağda oyun içi karesi (`in-game-narra`) açık yatay bir iPhone, üst kenarına iki eliyle tutunan Narra (`mascot/walk/narra-peek.png`, hafifçe sallanır) ve altında küçük "NARRA" satırı. Telefonda sıra başlık, fiyat ve düğmeler, iPhone, uyumluluk notudur; uygulama ilk ekranda görünür. Hero'nun hemen altında tek satırlık özet şeridi (`FactStrip.astro`: fiyat, Ren'Py 7.4–8.6, iCloud kayıt eşitleme, takip yok, minimum iOS) (`DialogueBox` `variant="whisper"`: tıklayınca ya da ok düğmesiyle sıradaki satır gelir, son satır Bölüm I'e götürür; bütün satırlar HTML'de durur). Arka planda gece kasabası ve ay; sağdan sola dillerde sahne aynalanır, ay Narra'nın tarafına geçer. Altta sahneyi saran bulut şeridi: üç katman, ay ışığıyla üstten aydınlanan, kenarı dalgalı bulutlar; çok yavaş kayar (120-240 sn), alt kenarı sonraki bölüme solar.
 - Alt bilgideki Narra (`FooterNarra.astro`): alt bilginin üst kenar çizgisinin üstünde gezinir, bağlantıların ve metnin üstüne binmez. Bacakla yürümez, süzülür: yukarı-aşağı salınım, gittiği yöne eğilme, saç ve kuyrukta sallantı (aynı görselin maskelenmiş kopyaları), yön değişince aynalama, pozlar arasında çapraz solma. Durum makinesi: ilk görünüşte kenarda `narra-peek`; birkaç yüz piksel süzülür (`narra-drift`); ortada durunca `narra-look`, ara ara `narra-wave`; kenarda durunca `narra-sit`; sayfanın sonuna gelinince en yakın kenara gidip `narra-peek`; 20 sn boyunca kaydırma, işaretçi ya da tuş yoksa `narra-sleep` (üstünde z'ler), hareket gelince uyanır. Üzerine gelince el sallar, dokununca zıplayıp el sallar (`aria-hidden`, odak almaz, dokunma alanı en az 140 px). Döngü yalnız alt bilgi ekrandayken ve sekme görünürken çalışır; Hareketi Azalt'ta ya da JavaScript olmadan kenarda tek pozda (`narra-peek`) durur.
 
 ## Gizlilik
 
-Site çerez, analiz ya da üçüncü taraf betik ve yazı tipi kullanmaz. Site Cloudflare arkasında yayımlanıyorsa Cloudflare Web Analytics (otomatik betik ekleme) kapalı olmalı; açıkken gizlilik sayfasındaki "analiz yok" ifadesi doğru olmaz. Tarayıcıda yalnız iki şey saklanır, ikisi de `localStorage`'da ve yalnız o tarayıcıda: seçilen tema (`narra-theme`) ve dil önerisinin kapatıldığı (`narra-lang-dismissed`). İkisi de erişilemezse sayfa yine çalışır.
+Site çerez, analiz ya da üçüncü taraf betik ve yazı tipi kullanmaz. Site Cloudflare arkasında yayımlanıyorsa Cloudflare Web Analytics (otomatik betik ekleme) kapalı olmalı; açıkken gizlilik sayfasındaki "analiz yok" ifadesi doğru olmaz. Fiyat, puan ve Discord sayısı derlemeden önce alınmış bir anlık görüntüdür (`src/data/store.json`); sayfa bunlar için dışarıya istek atmaz. Dil önerisi (`LangSuggest.astro`) yalnız İngilizce sayfada, tarayıcının dili Narra'nın dillerinden biriyse çıkar; sayfa 160 px kaydırılınca köşede yalnız "… oku" bağlantısı ve kapatma düğmesinden oluşan küçük bir kapsüle döner. Tarayıcıda yalnız iki şey saklanır, ikisi de `localStorage`'da ve yalnız o tarayıcıda: seçilen tema (`narra-theme`) ve dil önerisinin kapatıldığı (`narra-lang-dismissed`). İkisi de erişilemezse sayfa yine çalışır.
 
 ## Klasör yapısı
 
 ```
 astro.config.mjs        site adresi, sondaki eğik çizgi, görsel servisi (sharp)
 public/                 CNAME, .nojekyll, robots.txt, simgeler, site.webmanifest, fonts/, og/
-scripts/                prepare-assets.mjs, make-og.mjs, sync_app_strings.py, subset_amiri.py, cutout_mascot.py, check-links.mjs
+scripts/                prepare-assets.mjs, make-og.mjs, fetch-store-data.mjs, sync_app_strings.py, subset_amiri.py, cutout_mascot.py, check-links.mjs
+src/data/store.json     fiyat, puan, Discord ve minimum iOS anlık görüntüsü (npm run store)
 src/config.ts           site ayarları
 src/i18n/               17 dil dosyası, app-strings.json, languages.ts, index.ts (denetim)
 src/styles/             tokens.css (renk, boşluk, yazı, hareket token'ları), global.css, fonts.css (üretilir)
 src/components/         Hero, DialogueBox, Footer, FooterNarra, Chapter, Say, HelperScene, EngineTimeline, PhoneFrame, ...
-src/lib/                walk-poses.ts (alt bilgideki Narra'nın poz listesi), screens.ts, sparkle.ts
+src/lib/                walk-poses.ts (alt bilgideki Narra'nın poz listesi), screens.ts, sparkle.ts, store.ts (fiyat, puan, Discord, minimum iOS)
 src/layouts/Base.astro  <head> (SEO, hreflang, Open Graph), üst ve alt bilgi
 src/pages/              [...lang]/ altında ana sayfa, privacy, support, terms; 404.astro; sitemap.xml.ts
 ```

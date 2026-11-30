@@ -50,7 +50,21 @@ export default {
     next: "Sonraki satır",
     begin: "Hikâyeye başla",
     compat: "Ren'Py 7.4 ile 8.6 arasında yapılmış oyunlar için. Kısa bir örnek hikâye dışında Narra'nın içinde oyun yok; oyunlarını sen getirirsin.",
-    sceneAlt: "Gece uyuyan bir kasabanın üstünde süzülen, parlayan bir kitap okuyan Narra",
+    price: "{price}, tek seferlik satın alma",
+    priceNote: "Bütün özellikler dahil. İsteğe bağlı abonelik yalnızca animasyonlu arka plan temaları ekler.",
+    sceneAlt: "Ren'Py görsel romanı oynatan bir iPhone'un kenarından bakan Narra",
+  },
+  facts: {
+    label: "Bir bakışta",
+    price: "{price}, bir kez",
+    engines: "Ren'Py 7.4–8.6",
+    icloud: "iCloud ile kayıt eşitleme",
+    tracking: "Takip yok",
+    ios: "iOS {version} ve üstü",
+  },
+  social: {
+    discord: "Geliştiricinin Discord topluluğunda {count}+ kişi",
+    rating: "App Store'da {rating} yıldız ({count} değerlendirme)",
   },
   chapters: {
     arrive: {
@@ -172,6 +186,8 @@ export default {
     supporter: "Aylık ya da yıllık. Animasyonlu arka plan temalarını açar; açtığı tek şey de bu.",
     tipsTitle: "Bahşiş",
     tips: "Tek seferlik bir teşekkür. Bahşiş hiçbir şeyin kilidini açmaz ama çok şey ifade eder.",
+    priceTitle: "Tek seferlik satın alma",
+    price: "{price}, bir kez ödenir. Bütün özellikler dahil; hesap yok, reklam yok.",
     say: "Benim hikâyem şimdilik bu kadar. Sıra seninkinde.",
     choices: "Şimdi ne yapalım?",
     faq: "Soru ve cevapları oku",

@@ -12,7 +12,10 @@
   --c-surface: #1d1529;
   --c-surface-raised: #251b34;
   --c-text: #f3eefa;
-  --c-text-2: #b8a9cc;
+  --c-text-2: #c9bedb;
+  /* Small print over the hero's night scene: brighter than --c-text-2, the picture behind
+     it is lighter than the page. */
+  --c-text-hero: #ddd2ec;
   --c-accent: #c4a1ff;
   --c-glow: #e9a6f0;
   --c-stroke: rgb(255 255 255 / 0.08);
@@ -131,6 +134,7 @@
   --c-surface-raised: #ffffff;
   --c-text: #1e1530;
   --c-text-2: #6b5c80;
+  --c-text-hero: #4f4263;
   --c-accent: #6a3bc8;
   --c-glow: #c77dd8;
   --c-stroke: rgb(106 59 200 / 0.12);
@@ -160,6 +164,7 @@
     --c-surface-raised: #ffffff;
     --c-text: #1e1530;
     --c-text-2: #6b5c80;
+    --c-text-hero: #4f4263;
     --c-accent: #6a3bc8;
     --c-glow: #c77dd8;
     --c-stroke: rgb(106 59 200 / 0.12);

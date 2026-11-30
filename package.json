@@ -12,7 +12,8 @@
     "build": "astro check && astro build && node scripts/check-links.mjs",
     "preview": "astro preview",
     "assets": "node scripts/prepare-assets.mjs",
-    "og": "node scripts/make-og.mjs"
+    "og": "node scripts/make-og.mjs",
+    "store": "node scripts/fetch-store-data.mjs"
   },
   "dependencies": {
     "astro": "^5.18.2",

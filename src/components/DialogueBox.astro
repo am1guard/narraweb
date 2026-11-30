@@ -83,17 +83,19 @@ const { name, lines, label, nextLabel, beginLabel, beginHref, variant = "box" } 
       const full = line.querySelector(".vn-full")!.textContent ?? "";
       const out = line.querySelector(".vn-typed")!;
       const parts = graphemes(full);
+      // Long lines type several graphemes per tick, so no line takes longer than ~1.2 s.
+      const perTick = Math.ceil(parts.length / Math.min(parts.length, Math.ceil(1200 / speed)));
       let shown = 0;
       typing = true;
       line.classList.add("is-typing");
       const step = () => {
-        shown += 1;
+        shown = Math.min(parts.length, shown + perTick);
         out.textContent = parts.slice(0, shown).join("");
         if (shown < parts.length) timer = window.setTimeout(step, speed);
         else finish();
       };
       out.textContent = "";
-      timer = window.setTimeout(step, speed);
+      step();
     };
 
     const advance = () => {

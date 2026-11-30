@@ -50,7 +50,21 @@ export default {
     next: "次のセリフ",
     begin: "物語をはじめる",
     compat: "Ren'Py 7.4〜8.6で作られたゲームに対応しています。短いサンプルストーリーが1つあるほかは、Narraにゲームは付属していません。ゲームはご自身で用意してください。",
-    sceneAlt: "夜の眠る町の上に浮かび、光る本を読むNarra",
+    price: "{price}・買い切り",
+    priceNote: "すべての機能が使えます。任意のサブスクリプションで増えるのはアニメーション背景のテーマだけです。",
+    sceneAlt: "Ren'Pyのビジュアルノベルを再生中のiPhoneの縁から顔をのぞかせるNarra",
+  },
+  facts: {
+    label: "ひと目でわかる",
+    price: "{price}・買い切り",
+    engines: "Ren'Py 7.4〜8.6",
+    icloud: "iCloudでセーブを同期",
+    tracking: "トラッキングなし",
+    ios: "iOS {version}以降",
+  },
+  social: {
+    discord: "開発者のDiscordコミュニティに{count}人以上",
+    rating: "App Storeで★{rating}（{count}件の評価）",
   },
   chapters: {
     arrive: {
@@ -172,6 +186,8 @@ export default {
     supporter: "月額または年額。アニメーション背景のテーマがアンロックされます。アンロックされるのはそれだけです。",
     tipsTitle: "チップ",
     tips: "1回限りの「ありがとう」です。チップで何かがアンロックされることはありませんが、とても励みになります。",
+    priceTitle: "買い切り",
+    price: "{price}、支払いは一度だけ。すべての機能が使え、アカウントも広告もありません。",
     say: "わたしの物語は、いまのところここまで。次はあなたの番だよ。",
     choices: "さて、どうしますか？",
     faq: "よくある質問を読む",

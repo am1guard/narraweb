@@ -50,7 +50,21 @@ export default {
     next: "다음 대사",
     begin: "이야기 시작하기",
     compat: "Ren'Py 7.4~8.6으로 만든 게임용이에요. 짧은 샘플 이야기 하나를 빼면 Narra에는 게임이 들어 있지 않으니, 게임은 직접 가져와야 해요.",
-    sceneAlt: "밤에 잠든 마을 위에 떠서 빛나는 책을 읽는 Narra",
+    price: "{price}, 한 번 구매",
+    priceNote: "모든 기능이 포함됩니다. 선택형 구독은 애니메이션 배경 테마만 추가합니다.",
+    sceneAlt: "Ren'Py 비주얼 노벨이 실행 중인 iPhone 가장자리에서 빼꼼 내다보는 Narra",
+  },
+  facts: {
+    label: "한눈에 보기",
+    price: "{price}, 한 번 결제",
+    engines: "Ren'Py 7.4~8.6",
+    icloud: "iCloud 저장 동기화",
+    tracking: "추적 없음",
+    ios: "iOS {version} 이상",
+  },
+  social: {
+    discord: "개발자 Discord 커뮤니티에 {count}명 이상",
+    rating: "App Store 평점 {rating} ({count}개 평가)",
   },
   chapters: {
     arrive: {
@@ -172,6 +186,8 @@ export default {
     supporter: "월간 또는 연간. 애니메이션 배경 테마가 잠금 해제되고, 잠금 해제되는 건 그게 전부예요.",
     tipsTitle: "팁",
     tips: "한 번의 감사 인사예요. 팁으로 잠금 해제되는 건 없지만, 큰 힘이 돼요.",
+    priceTitle: "한 번 구매",
+    price: "{price}, 한 번만 결제합니다. 모든 기능이 포함되며 계정도 광고도 없습니다.",
     say: "제 이야기는 일단 여기까지예요. 이제 당신 차례예요.",
     choices: "이제 어떻게 할까요?",
     faq: "질문과 답변 읽기",

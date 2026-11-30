@@ -1,21 +1,27 @@
 ---
-// Opening scene: the night town with its moon (dark theme), the title on the inline-start
-// side and Narra floating with her book on the other, a small "NARRA" line beside her, and
-// a bank of clouds wrapping the bottom of the scene that dissolves into the first chapter.
+// Opening scene: the night town with its moon (dark theme), the title, price and download
+// button on the inline-start side; on the other, an iPhone playing a Ren'Py visual novel in
+// Narra with Narra herself peeking over its top edge, and a small "NARRA" line under it.
+// A bank of clouds wraps the bottom of the scene and dissolves into the first chapter.
+// On a phone the order is title, price and buttons, the iPhone, then the small print, so
+// the app itself is seen on the first screen.
 //
 // Narra's lines are the visual novel ritual: the first one is shown, a click (or the arrow
 // button) brings the next, and the last one hands over to the first chapter.
 //
 // Motion (all off with Reduce Motion, paused while the scene is off screen):
-// Narra floats and her book light breathes, the sparkles twinkle out of phase, a few loose
+// Narra bobs gently on the phone's edge, the sparkles twinkle out of phase, a few loose
 // pages drift, the moon glows, the clouds slide by very slowly, the title rises line by
 // line once, and the backdrop falls behind with a scroll-driven parallax where supported.
 import { Picture } from "astro:assets";
 import backdrop from "../assets/brand/hero-backdrop.webp";
-import narra from "../assets/brand/hero-narra.webp";
+import peek from "../assets/mascot/walk/narra-peek.png";
 import DialogueBox from "./DialogueBox.astro";
 import AppStoreButton from "./AppStoreButton.astro";
 import RevealTitle from "./RevealTitle.astro";
+import PhoneFrame from "./PhoneFrame.astro";
+import { screenFor } from "../lib/screens";
+import { priceFor, ratingFor, discordMembers, fill } from "../lib/store";
 import { config } from "../config";
 import { app, type Dict } from "../i18n";
 import type { Lang } from "../i18n/languages";
@@ -77,6 +83,11 @@ const clouds = [
   { cls: "front", puffs: puffs(0x7374616e, 60, 150, 0.6) },
 ];
 const title = app(lang).strings["help.about.tagline"];
+const shot = screenFor(lang, "in-game-narra");
+// The price is set in bold inside its translated sentence ("{price}, one-time purchase").
+const [beforePrice = "", afterPrice = ""] = dict.hero.price.split("{price}");
+const price = priceFor(lang);
+const rating = ratingFor(lang);
 ---
 <section class="hero" aria-labelledby="hero-title" data-loop>
   <div class="scene" aria-hidden="true">
@@ -123,9 +134,13 @@ const title = app(lang).strings["help.about.tagline"];
   </div>
 
   <div class="container inner">
-    <div class="copy">
+    <div class="head">
       <p class="eyebrow">{dict.hero.eyebrow}</p>
       <RevealTitle id="hero-title" text={title} lang={lang} accent="Ren'Py" />
+      <p class="price">
+        <span class="price-line">{beforePrice}<strong class="amount">{price}</strong>{afterPrice}</span>
+        <span class="price-note">{dict.hero.priceNote}</span>
+      </p>
       <div class="actions">
         {
           live ? (
@@ -148,25 +163,43 @@ const title = app(lang).strings["help.about.tagline"];
           )
         }
       </div>
-      <p class="compat">{dict.hero.compat}</p>
+      <ul class="social" role="list">
+        {
+          rating && (
+            <li>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                <path d="M8 1.2l2.05 4.3 4.7.6-3.45 3.25.88 4.65L8 11.75 3.82 14l.88-4.65L1.25 6.1l4.7-.6Z" fill="currentColor" />
+              </svg>
+              <span>{fill(dict.social.rating, rating)}</span>
+            </li>
+          )
+        }
+        <li>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+            <path d="M13.5 3.2A12.6 12.6 0 0 0 10.4 2.2l-.4.8a11.7 11.7 0 0 0-4 0l-.4-.8a12.6 12.6 0 0 0-3.1 1C.5 6.1 0 9 .2 11.8a12.7 12.7 0 0 0 3.8 1.9l.8-1.3a8 8 0 0 1-1.3-.6l.3-.2a9 9 0 0 0 8.4 0l.3.2-1.3.6.8 1.3a12.7 12.7 0 0 0 3.8-1.9c.3-3.3-.5-6.2-2.3-8.6ZM5.4 10.1c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.5.7 1.4 1.6c0 .9-.6 1.6-1.4 1.6Zm5.2 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.5.7 1.4 1.6c0 .9-.6 1.6-1.4 1.6Z" fill="currentColor" />
+          </svg>
+          <span>{fill(dict.social.discord, { count: discordMembers(lang) })}</span>
+        </li>
+      </ul>
     </div>
 
     <div class="stage">
-      <div class="sprite-wrap loop" data-vt="narra">
-        <Picture
-          src={narra}
-          alt={dict.hero.sceneAlt}
-          widths={[320, 480, 640, 880]}
-          sizes="(min-width: 1100px) 440px, (min-width: 900px) 34vw, 64vw"
-          formats={["avif"]}
-          fallbackFormat="webp"
-          quality={58}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          class="sprite"
-        />
-        <span class="book-glow loop" aria-hidden="true"></span>
+      <div class="device">
+        <div class="peek loop" data-vt="narra" aria-hidden="true">
+          <Picture
+            src={peek}
+            alt=""
+            widths={[160, 240, 320, 420]}
+            sizes="(min-width: 900px) 206px, 34vw"
+            formats={["avif"]}
+            fallbackFormat="webp"
+            quality={78}
+            loading="eager"
+            decoding="async"
+            class="peek-img"
+          />
+        </div>
+        <PhoneFrame image={shot} alt={dict.hero.sceneAlt} orientation="landscape" name="in-game-narra" eager class="hero-phone" />
       </div>
       <div class="whisper-wrap">
         <DialogueBox
@@ -180,6 +213,8 @@ const title = app(lang).strings["help.about.tagline"];
         />
       </div>
     </div>
+
+    <p class="compat">{dict.hero.compat}</p>
   </div>
 
   <div class="clouds" aria-hidden="true">
@@ -312,23 +347,66 @@ const title = app(lang).strings["help.about.tagline"];
   /* ---------- Layout ---------- */
   .inner {
     display: grid;
+    grid-template-areas: "head" "stage" "compat";
     gap: var(--s-7);
     align-items: center;
   }
-  .copy {
+  .head {
+    grid-area: head;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--s-4);
     min-inline-size: 0;
   }
-  .copy .eyebrow {
+  /* The price and what it includes, right under the title, so nobody wonders whether
+     Narra is a subscription. */
+  .price {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    max-inline-size: 30rem;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.55);
+  }
+  .price-line {
+    color: var(--c-text);
+    font-size: var(--fs-lead);
+    font-weight: 600;
+  }
+  .amount {
+    font-weight: 800;
+    color: var(--c-text);
+  }
+  .price-note {
+    color: var(--c-text-hero);
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-5);
+    list-style: none;
+    color: var(--c-text-hero);
+    font-size: var(--fs-sm);
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+  }
+  .social li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .social svg {
+    flex: none;
+    color: var(--c-accent);
+  }
+  .head .eyebrow {
     color: var(--c-text-2);
     font-size: var(--fs-xs);
     letter-spacing: 0.16em;
     text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
   }
-  .copy :global(h1) {
+  .head :global(h1) {
     --title: clamp(2.75rem, 1.2rem + 5vw, 5.5rem);
     font-size: var(--title);
     line-height: 1.02;
@@ -338,38 +416,42 @@ const title = app(lang).strings["help.about.tagline"];
   }
   /* Long titles (compound words, longer scripts) get a smaller size, so the longest word
      always fits the column; each word rises as one unbreakable box. */
-  :global(:lang(de)) .copy :global(h1),
-  :global(:lang(ru)) .copy :global(h1),
-  :global(:lang(cs)) .copy :global(h1),
-  :global(:lang(vi)) .copy :global(h1),
-  :global(:lang(pt)) .copy :global(h1),
-  :global(:lang(es)) .copy :global(h1),
-  :global(:lang(la)) .copy :global(h1) {
+  :global(:lang(de)) .head :global(h1),
+  :global(:lang(ru)) .head :global(h1),
+  :global(:lang(cs)) .head :global(h1),
+  :global(:lang(vi)) .head :global(h1),
+  :global(:lang(pt)) .head :global(h1),
+  :global(:lang(es)) .head :global(h1),
+  :global(:lang(la)) .head :global(h1) {
     --title: clamp(2.125rem, 1.1rem + 3.6vw, 4.25rem);
     max-inline-size: 14ch;
   }
-  :global(:lang(ar)) .copy :global(h1),
-  :global(:lang(fa)) .copy :global(h1) {
+  :global(:lang(ar)) .head :global(h1),
+  :global(:lang(fa)) .head :global(h1) {
     --title: clamp(2.125rem, 1.3rem + 3vw, 4rem);
     line-height: 1.4;
     max-inline-size: 13em;
   }
-  :global(:lang(ja)) .copy :global(h1),
-  :global(:lang(ko)) .copy :global(h1),
-  :global(:lang(zh-Hans)) .copy :global(h1),
-  :global(:lang(zh-Hant)) .copy :global(h1) {
+  :global(:lang(ja)) .head :global(h1),
+  :global(:lang(ko)) .head :global(h1),
+  :global(:lang(zh-Hans)) .head :global(h1),
+  :global(:lang(zh-Hant)) .head :global(h1) {
     --title: clamp(2rem, 1.3rem + 3vw, 3.75rem);
     line-height: 1.3;
     max-inline-size: 10em;
   }
-  :root[data-theme="light"] .copy :global(h1),
-  :root[data-theme="light"] .copy .eyebrow,
+  :root[data-theme="light"] .head :global(h1),
+  :root[data-theme="light"] .head .eyebrow,
+  :root[data-theme="light"] .price,
+  :root[data-theme="light"] .social,
   :root[data-theme="light"] .compat {
     text-shadow: none;
   }
   @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) .copy :global(h1),
-    :root:not([data-theme="dark"]) .copy .eyebrow,
+    :root:not([data-theme="dark"]) .head :global(h1),
+    :root:not([data-theme="dark"]) .head .eyebrow,
+    :root:not([data-theme="dark"]) .price,
+    :root:not([data-theme="dark"]) .social,
     :root:not([data-theme="dark"]) .compat {
       text-shadow: none;
     }
@@ -434,47 +516,57 @@ const title = app(lang).strings["help.about.tagline"];
     transform: scaleX(-1);
   }
   .compat {
+    grid-area: compat;
+    align-self: start;
     max-inline-size: 30rem;
-    color: var(--c-text-2);
-    font-size: var(--fs-xs);
+    color: var(--c-text-hero);
+    font-size: var(--fs-sm);
     line-height: 1.55;
     text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
   }
 
-  /* ---------- Narra and her line ---------- */
+  /* ---------- The iPhone, Narra on its edge, and her line ---------- */
   .stage {
+    grid-area: stage;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     min-inline-size: 0;
   }
-  .sprite-wrap {
+  .device {
     position: relative;
-    inline-size: min(64vw, 300px);
-    aspect-ratio: 1;
+    inline-size: 100%;
+    max-inline-size: 40rem;
+    /* Room above the phone for Narra's head. */
+    padding-block-start: clamp(64px, 17vw, 112px);
   }
-  .sprite {
+  .device :global(.hero-phone) {
+    inline-size: 100%;
+    border-radius: 30px;
+  }
+  /* Narra holds the top edge with both hands: the picture's flat bottom (hands) overlaps
+     the bezel a little, so she sits on the phone instead of floating above it. */
+  .peek {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: calc(100% - clamp(64px, 17vw, 112px) - 9px);
+    inset-inline-start: 9%;
+    inline-size: clamp(110px, 30vw, 170px);
+    aspect-ratio: 419 / 296;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.35));
+  }
+  .peek-img,
+  .peek-img :global(img) {
+    display: block;
     inline-size: 100%;
     block-size: 100%;
   }
-  /* Light from the open book (the pages sit at about 60% x 55% of the picture). */
-  .book-glow {
-    position: absolute;
-    left: 60%;
-    top: 53%;
-    inline-size: 46%;
-    aspect-ratio: 1.3;
-    translate: -50% -50%;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgb(255 236 252 / 0.75) 0, rgb(233 166 240 / 0.3) 38%, transparent 68%);
-    mix-blend-mode: screen;
-    opacity: 0.4;
-    pointer-events: none;
-  }
   .whisper-wrap {
-    inline-size: min(100%, 22rem);
-    margin-block-start: calc(var(--s-4) * -1);
+    align-self: stretch;
+    inline-size: min(100%, 26rem);
+    margin-block-start: var(--s-5);
   }
   .whisper-wrap :global(.vn-lines) {
     text-shadow: 0 1px 14px rgb(0 0 0 / 0.55);
@@ -560,25 +652,19 @@ const title = app(lang).strings["help.about.tagline"];
   }
   @media (min-width: 900px) {
     .inner {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: var(--s-6);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      grid-template-areas: "head stage" "compat stage";
+      gap: var(--s-6) var(--s-8);
     }
-    .stage {
-      display: block;
+    .head {
+      align-self: end;
     }
-    .sprite-wrap {
-      inline-size: var(--hero-narra);
-      max-inline-size: calc(100% - 3rem);
-      margin-inline-start: auto;
+    .device {
+      padding-block-start: 128px;
     }
-    /* Narra's line sits by her lower inline-start side, as in a visual novel; out of the
-       flow, it grows upwards from the arrow. */
-    .whisper-wrap {
-      position: absolute;
-      inset-inline-start: -4rem;
-      inset-block-end: 16%;
-      inline-size: 11rem;
-      margin: 0;
+    .peek {
+      inset-block-end: calc(100% - 128px - 10px);
+      inline-size: 206px;
     }
   }
   @media (min-width: 1100px) {
@@ -606,11 +692,8 @@ const title = app(lang).strings["help.about.tagline"];
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .sprite-wrap {
-      animation: hero-float 5.6s var(--ease-in-out) infinite alternate;
-    }
-    .book-glow {
-      animation: hero-breathe 3.4s var(--ease-in-out) infinite alternate;
+    .peek {
+      animation: hero-peek 4.8s var(--ease-in-out) infinite alternate;
     }
     .tw {
       animation: hero-twinkle 3.8s var(--ease-in-out) var(--d) infinite;
@@ -644,20 +727,13 @@ const title = app(lang).strings["help.about.tagline"];
       }
     }
   }
-  @keyframes hero-float {
+  /* She keeps hold of the edge: only a small lean and rise, pivoting on her hands. */
+  @keyframes hero-peek {
     from {
-      transform: translateY(-5px) rotate(-1.2deg);
+      transform: translateY(2px) rotate(-1.5deg);
     }
     to {
-      transform: translateY(5px) rotate(1.2deg);
-    }
-  }
-  @keyframes hero-breathe {
-    from {
-      opacity: 0.3;
-    }
-    to {
-      opacity: 0.85;
+      transform: translateY(-3px) rotate(1.5deg);
     }
   }
   @keyframes hero-twinkle {

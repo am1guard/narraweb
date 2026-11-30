@@ -54,7 +54,21 @@ const en = {
     next: "Next line",
     begin: "Begin the story",
     compat: "For games made with Ren'Py 7.4 to 8.6. Apart from one short sample story, Narra doesn't come with games; you bring your own.",
-    sceneAlt: "Narra floating above a sleeping town at night, reading a glowing book",
+    price: "{price}, one-time purchase",
+    priceNote: "Every feature is included. The optional subscription only adds animated background themes.",
+    sceneAlt: "Narra peeking over an iPhone that is playing a Ren'Py visual novel",
+  },
+  facts: {
+    label: "At a glance",
+    price: "{price}, paid once",
+    engines: "Ren'Py 7.4 to 8.6",
+    icloud: "iCloud save sync",
+    tracking: "No tracking",
+    ios: "iOS {version} or later",
+  },
+  social: {
+    discord: "{count}+ people in the developer's Discord community",
+    rating: "{rating} stars on the App Store ({count} ratings)",
   },
   chapters: {
     arrive: {
@@ -176,6 +190,8 @@ const en = {
     supporter: "Monthly or yearly. It unlocks the animated background themes, and that's all it unlocks.",
     tipsTitle: "Tips",
     tips: "A one-time thank-you. Tips don't unlock anything, but they mean a lot.",
+    priceTitle: "One-time purchase",
+    price: "{price}, paid once. Every feature is included, with no account and no ads.",
     say: "That's my story so far. Yours is next.",
     choices: "What now?",
     faq: "Read the questions and answers",

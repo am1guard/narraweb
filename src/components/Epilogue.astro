@@ -1,6 +1,7 @@
 ---
-// Epilogue: buy once and everything is yours; the optional supporter subscription only adds the
-// animated backgrounds, tips only support development,
+// Epilogue: buy once and everything is yours (the price in the visitor's storefront, said
+// plainly); the optional supporter subscription only adds the animated backgrounds, tips only
+// support development,
 // then Narra waves goodbye with a visual-novel choice menu as the closing call to action.
 import { Picture } from "astro:assets";
 import heart from "../assets/mascot/support_hero.webp";
@@ -10,6 +11,7 @@ import AppStoreButton from "./AppStoreButton.astro";
 import { config } from "../config";
 import { pathFor, type Lang } from "../i18n/languages";
 import type { Dict } from "../i18n";
+import { priceFor, discordMembers, fill } from "../lib/store";
 
 interface Props {
   lang: Lang;
@@ -17,6 +19,7 @@ interface Props {
 }
 const { lang, dict } = Astro.props;
 const e = dict.epilogue;
+const [beforePrice = "", afterPrice = ""] = e.price.split("{price}");
 ---
 <section id="epilogue" class="epilogue" aria-labelledby="epilogue-title" data-loop>
   <div class="container">
@@ -28,7 +31,11 @@ const e = dict.epilogue;
           <div data-rise style="--i:2"><Ornament /></div>
         </header>
         <p class="lead" data-rise style="--i:3">{e.lead}</p>
-        <dl class="ways" data-rise style="--i:4">
+        <div class="price" data-rise style="--i:4">
+          <p class="price-title">{e.priceTitle}</p>
+          <p class="price-line">{beforePrice}<strong>{priceFor(lang)}</strong>{afterPrice}</p>
+        </div>
+        <dl class="ways" data-rise style="--i:5">
           <div>
             <dt>{e.supporterTitle}</dt>
             <dd>{e.supporter}</dd>
@@ -54,7 +61,10 @@ const e = dict.epilogue;
         <p id="choices-title" class="choices-title">{e.choices}</p>
         <ul role="list">
           <li class="primary" style="--n:0"><AppStoreButton dict={dict} size="large" /></li>
-          <li style="--n:1"><a class="choice press" href={config.discordUrl} rel="noopener">{dict.cta.discord}</a></li>
+          <li style="--n:1">
+            <a class="choice press" href={config.discordUrl} rel="noopener">{dict.cta.discord}</a>
+            <p class="choice-note">{fill(dict.social.discord, { count: discordMembers(lang) })}</p>
+          </li>
           <li style="--n:2"><a class="choice press" href={pathFor(lang, "support")}>{e.faq}</a></li>
         </ul>
       </nav>
@@ -97,6 +107,40 @@ const e = dict.epilogue;
   .lead {
     margin-block-start: var(--s-6);
     font-size: var(--fs-lead);
+  }
+  .price {
+    margin-block-start: var(--s-6);
+    padding: var(--s-5) var(--s-6);
+    border-radius: var(--r-card);
+    background: color-mix(in srgb, var(--c-accent) 12%, var(--c-surface));
+    border: 1px solid color-mix(in srgb, var(--c-accent) 45%, transparent);
+  }
+  .price-title {
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+  }
+  :global(:lang(ar)) .price-title,
+  :global(:lang(fa)) .price-title,
+  :global(:lang(ja)) .price-title,
+  :global(:lang(ko)) .price-title,
+  :global(:lang(zh-Hans)) .price-title,
+  :global(:lang(zh-Hant)) .price-title {
+    letter-spacing: 0;
+  }
+  .price-line {
+    margin-block-start: var(--s-1);
+    font-size: var(--fs-lead);
+  }
+  .price-line strong {
+    font-weight: 800;
+  }
+  .choice-note {
+    margin-block-start: var(--s-2);
+    color: var(--c-text-2);
+    font-size: var(--fs-sm);
   }
   .ways {
     display: grid;

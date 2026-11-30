@@ -50,7 +50,21 @@ export default {
     next: "Nächste Zeile",
     begin: "Die Geschichte beginnen",
     compat: "Für Spiele, die mit Ren'Py 7.4 bis 8.6 erstellt wurden. Bis auf eine kurze Beispielgeschichte enthält Narra keine Spiele; die bringst du selbst mit.",
-    sceneAlt: "Narra schwebt nachts über einer schlafenden Stadt und liest in einem leuchtenden Buch",
+    price: "{price}, einmaliger Kauf",
+    priceNote: "Alle Funktionen inklusive. Das optionale Abo fügt nur animierte Hintergrund-Designs hinzu.",
+    sceneAlt: "Narra lugt über den Rand eines iPhones, auf dem eine Ren'Py-Visual-Novel läuft",
+  },
+  facts: {
+    label: "Auf einen Blick",
+    price: "{price}, einmalig",
+    engines: "Ren'Py 7.4 bis 8.6",
+    icloud: "Spielstände per iCloud synchron",
+    tracking: "Kein Tracking",
+    ios: "iOS {version} oder neuer",
+  },
+  social: {
+    discord: "Über {count} Leute in der Discord-Community des Entwicklers",
+    rating: "{rating} Sterne im App Store ({count} Bewertungen)",
   },
   chapters: {
     arrive: {
@@ -172,6 +186,8 @@ export default {
     supporter: "Monatlich oder jährlich. Es schaltet die animierten Hintergrund-Designs frei, und sonst nichts.",
     tipsTitle: "Trinkgeld",
     tips: "Ein einmaliges Dankeschön. Trinkgeld schaltet nichts frei, bedeutet aber viel.",
+    priceTitle: "Einmaliger Kauf",
+    price: "{price}, einmal bezahlt. Alle Funktionen inklusive, ohne Konto und ohne Werbung.",
     say: "Das ist meine Geschichte bis hierhin. Jetzt kommt deine.",
     choices: "Und jetzt?",
     faq: "Fragen und Antworten lesen",

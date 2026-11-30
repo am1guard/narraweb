@@ -50,7 +50,21 @@ export default {
     next: "下一句",
     begin: "開始故事",
     compat: "適用於以 Ren'Py 7.4 至 8.6 製作的遊戲。除了一個簡短的範例故事，Narra 不附帶遊戲，遊戲由你自己帶來。",
-    sceneAlt: "夜裡，Narra 飄浮在沉睡的小鎮上空，讀著一本發光的書",
+    price: "{price}，一次買斷",
+    priceNote: "包含全部功能。選購的訂閱只會增加動態背景主題。",
+    sceneAlt: "Narra 從正在執行 Ren'Py 視覺小說的 iPhone 邊緣探出頭來",
+  },
+  facts: {
+    label: "一覽",
+    price: "{price}，一次買斷",
+    engines: "Ren'Py 7.4 至 8.6",
+    icloud: "iCloud 存檔同步",
+    tracking: "無追蹤",
+    ios: "iOS {version} 或以上版本",
+  },
+  social: {
+    discord: "開發者的 Discord 社群有 {count}+ 人",
+    rating: "App Store 評分 {rating}（{count} 則評分）",
   },
   chapters: {
     arrive: {
@@ -172,6 +186,8 @@ export default {
     supporter: "按月或按年。它會解鎖動態背景主題，也只解鎖這些。",
     tipsTitle: "小費",
     tips: "一次性的感謝。小費不會解鎖任何內容，但意義重大。",
+    priceTitle: "一次買斷",
+    price: "{price}，只需付一次。包含全部功能，不需帳號，沒有廣告。",
     say: "我的故事暫時說到這裡。接下來輪到你的了。",
     choices: "接下來要做什麼？",
     faq: "閱讀問與答",

@@ -50,7 +50,21 @@ export default {
     next: "Versus sequens",
     begin: "Fabulam incipe",
     compat: "Pro ludis Ren'Py 7.4 ad 8.6 factis. Praeter unam brevem fabulam exemplarem, Narra nullos ludos secum affert; tuos tu affers.",
-    sceneAlt: "Narra noctu super oppidum dormiens volitans, librum lucentem legens",
+    price: "{price}, semel emptum",
+    priceNote: "Omnia inclusa. Subnotatio libera nihil nisi themata fundi animata addit.",
+    sceneAlt: "Narra ex ora iPhonis prospiciens, in quo fabula visualis Ren'Py luditur",
+  },
+  facts: {
+    label: "Breviter",
+    price: "{price}, semel",
+    engines: "Ren'Py 7.4 ad 8.6",
+    icloud: "Salvationes per iCloud congruentes",
+    tracking: "Nulla vestigatio",
+    ios: "iOS {version} vel recentior",
+  },
+  social: {
+    discord: "Plus quam {count} homines in communitate Discord auctoris",
+    rating: "{rating} stellae in App Store ({count} aestimationes)",
   },
   chapters: {
     arrive: {
@@ -172,6 +186,8 @@ export default {
     supporter: "Menstrua vel annua. Themata fundi animata reserat, nec quicquam aliud.",
     tipsTitle: "Stipes",
     tips: "Gratiae semel actae. Stipes nihil reserant, sed multum valent.",
+    priceTitle: "Emptio semel facta",
+    price: "{price}, semel solutum. Omnia inclusa, sine ratione et sine praeconiis.",
     say: "Haec est adhuc fabula mea. Tua sequitur.",
     choices: "Quid nunc?",
     faq: "Quaestiones et responsa lege",

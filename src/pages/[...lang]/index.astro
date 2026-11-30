@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Hero from "../../components/Hero.astro";
+import FactStrip from "../../components/FactStrip.astro";
 import Chapter from "../../components/Chapter.astro";
 import FilesPath from "../../components/FilesPath.astro";
 import EngineTimeline from "../../components/EngineTimeline.astro";
@@ -13,6 +14,7 @@ import WidgetMock from "../../components/WidgetMock.astro";
 import MoreIndex from "../../components/MoreIndex.astro";
 import { config, screensReady } from "../../config";
 import { t } from "../../i18n";
+import store from "../../data/store.json";
 import { LANGS, chapterNumeral, langPaths, type Lang } from "../../i18n/languages";
 import type { ScreenName } from "../../lib/screens";
 
@@ -49,12 +51,15 @@ const jsonLd = {
   url: new URL(Astro.url.pathname, config.siteUrl).href,
   image: new URL("/icon-512.png", config.siteUrl).href,
   inLanguage: [...LANGS],
+  softwareRequirements: `iOS ${store.minimumOs} or later`,
+  offers: { "@type": "Offer", price: store.appStore.en.price.replace(/[^\d.]/g, ""), priceCurrency: store.appStore.en.currency },
   author: { "@type": "Person", name: config.developer },
   ...(config.appStoreUrl ? { downloadUrl: config.appStoreUrl, installUrl: config.appStoreUrl } : {}),
 };
 ---
 <Base lang={lang} page="" title={dict.meta.homeTitle} description={dict.meta.homeDescription} jsonLd={jsonLd}>
   <Hero lang={lang} dict={dict} />
+  <FactStrip lang={lang} dict={dict} />
 
   <nav class="container toc" aria-labelledby="toc-title">
     <h2 id="toc-title" class="toc-title">{dict.nav.contents}</h2>

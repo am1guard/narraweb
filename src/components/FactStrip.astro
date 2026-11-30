@@ -1,0 +1,58 @@
+---
+// One line of facts right under the opening scene, for visitors who won't read seven
+// chapters: price, engines, iCloud saves, no tracking, minimum iOS. Wraps into a few short
+// rows on a phone; never hidden, never animated.
+import type { Dict } from "../i18n";
+import type { Lang } from "../i18n/languages";
+import { priceFor, minimumOs, fill } from "../lib/store";
+
+interface Props {
+  lang: Lang;
+  dict: Dict;
+}
+const { lang, dict } = Astro.props;
+const f = dict.facts;
+const items = [
+  fill(f.price, { price: priceFor(lang) }),
+  f.engines,
+  f.icloud,
+  f.tracking,
+  fill(f.ios, { version: minimumOs }),
+];
+---
+<section class="facts container" aria-label={f.label}>
+  <ul role="list">
+    {items.map((item) => <li>{item}</li>)}
+  </ul>
+</section>
+
+<style>
+  .facts {
+    padding-block-start: var(--s-5);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-2);
+    list-style: none;
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 36px;
+    padding-inline: var(--s-4);
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--c-surface) 80%, transparent);
+    border: 1px solid var(--c-stroke-strong);
+    color: var(--c-text);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  /* The price chip leads, in the accent. */
+  li:first-child {
+    border-color: color-mix(in srgb, var(--c-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--c-accent) 14%, var(--c-surface));
+  }
+</style>

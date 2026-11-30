@@ -4,6 +4,9 @@
 // punctuation stays with its word. A tiny inline script measures which line each word
 // landed on before the first paint and staggers them by line. The full text stays one
 // heading for screen readers; without JavaScript or with Reduce Motion it simply shows.
+// The words are visible by default and only hidden by the rise animation itself; the class
+// that runs it is removed after the longest stagger, so a title can never stay invisible
+// (an animation that never ran, a paused or throttled tab, a screenshot tool).
 import type { Lang } from "../i18n/languages";
 
 interface Props {
@@ -39,7 +42,7 @@ const pieces = (word: string): { text: string; accent: boolean }[] => {
     { text: word.slice(at + accent.length), accent: false },
   ].filter((p) => p.text !== "");
 };
-const script = `(function(){var h=document.getElementById(${JSON.stringify(id)});if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var w=h.querySelectorAll(".w"),top=null,line=-1;for(var i=0;i<w.length;i++){var t=w[i].offsetTop;if(top===null||t>top+4){line++;top=t}w[i].style.setProperty("--line",line)}h.classList.add("is-rising")})();`;
+const script = `(function(){var h=document.getElementById(${JSON.stringify(id)});if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var w=h.querySelectorAll(".w"),top=null,line=-1;for(var i=0;i<w.length;i++){var t=w[i].offsetTop;if(top===null||t>top+4){line++;top=t}w[i].style.setProperty("--line",line)}h.classList.add("is-rising");setTimeout(function(){h.classList.remove("is-rising")},2600)})();`;
 ---
 <h1 id={id} class="reveal-title">
   {

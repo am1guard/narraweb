@@ -1,6 +1,8 @@
 ---
 // On English pages only: if the browser prefers another of Narra's languages, offer it
 // politely in that language. Never redirects. "Dismiss" is remembered (try/catch).
+// Once the reader scrolls past the top it shrinks to a small pill in the corner (just the
+// "read in ..." link and a close button), so it never sits over the text it's offering.
 import { LANGS, LANG_INFO, pathFor } from "../i18n/languages";
 import { t } from "../i18n";
 
@@ -19,7 +21,12 @@ const offers = Object.fromEntries(
   <p class="msg"></p>
   <div class="actions">
     <a class="go" href="/"></a>
-    <button class="no" type="button"></button>
+    <button class="no" type="button">
+      <span class="no-text"></span>
+      <svg class="no-x" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
   </div>
 </aside>
 
@@ -52,7 +59,8 @@ const offers = Object.fromEntries(
     go.href = offer.href;
     go.hreflang = pick;
     var no = box.querySelector(".no");
-    no.textContent = offer.dismiss;
+    no.querySelector(".no-text").textContent = offer.dismiss;
+    no.setAttribute("aria-label", offer.dismiss);
     no.addEventListener("click", function () {
       box.hidden = true;
       try {
@@ -60,6 +68,11 @@ const offers = Object.fromEntries(
       } catch (e) {}
     });
     box.hidden = false;
+    var compact = function () {
+      box.classList.toggle("is-compact", window.scrollY > 160);
+    };
+    compact();
+    window.addEventListener("scroll", compact, { passive: true });
   })();
 </script>
 
@@ -86,6 +99,43 @@ const offers = Object.fromEntries(
   }
   .suggest[hidden] {
     display: none;
+  }
+  .no-x {
+    display: none;
+  }
+  /* Scrolled: a small pill at the inline-end corner, just the link and a close button. */
+  .suggest.is-compact {
+    inset-inline-start: auto;
+    max-inline-size: calc(100% - 2 * var(--gutter));
+    padding: var(--s-1);
+    border-radius: var(--r-pill);
+  }
+  .suggest.is-compact .msg,
+  .suggest.is-compact .no-text {
+    display: none;
+  }
+  .suggest.is-compact .no-x {
+    display: block;
+  }
+  .suggest.is-compact .go,
+  .suggest.is-compact .no {
+    border-radius: var(--r-pill);
+  }
+  .suggest.is-compact .no {
+    inline-size: var(--touch);
+    justify-content: center;
+    padding: 0;
+  }
+  @media (max-width: 599px) {
+    .suggest {
+      padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+      font-size: var(--fs-xs);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .suggest {
+      transition: padding var(--dur-fast) var(--ease-out), border-radius var(--dur-fast) var(--ease-out);
+    }
   }
   .actions {
     display: flex;

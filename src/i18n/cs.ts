@@ -50,7 +50,21 @@ export default {
     next: "Další řádek",
     begin: "Začít příběh",
     compat: "Pro hry vytvořené v Ren'Py 7.4 až 8.6. Kromě jednoho krátkého ukázkového příběhu Narra neobsahuje žádné hry; ty si přineseš vlastní.",
-    sceneAlt: "Narra se v noci vznáší nad spícím městečkem a čte zářící knihu",
+    price: "{price}, jednorázový nákup",
+    priceNote: "Všechny funkce jsou v ceně. Volitelné předplatné přidává jen animované motivy pozadí.",
+    sceneAlt: "Narra vykukuje přes okraj iPhonu, na kterém běží vizuální román v Ren'Py",
+  },
+  facts: {
+    label: "Ve zkratce",
+    price: "{price}, jednorázově",
+    engines: "Ren'Py 7.4 až 8.6",
+    icloud: "Synchronizace uložených her přes iCloud",
+    tracking: "Žádné sledování",
+    ios: "iOS {version} nebo novější",
+  },
+  social: {
+    discord: "Přes {count} lidí v Discord komunitě vývojáře",
+    rating: "Hodnocení {rating} v App Storu (počet hodnocení: {count})",
   },
   chapters: {
     arrive: {
@@ -172,6 +186,8 @@ export default {
     supporter: "Měsíční nebo roční. Odemyká animované motivy pozadí, a nic víc.",
     tipsTitle: "Spropitné",
     tips: "Jednorázové poděkování. Spropitné nic neodemyká, ale hodně znamená.",
+    priceTitle: "Jednorázový nákup",
+    price: "{price}, zaplatíte jednou. Všechny funkce jsou v ceně, bez účtu a bez reklam.",
     say: "To je zatím můj příběh. Teď je na řadě ten tvůj.",
     choices: "Co teď?",
     faq: "Přečíst otázky a odpovědi",

@@ -50,7 +50,21 @@ export default {
     next: "Câu tiếp theo",
     begin: "Bắt đầu câu chuyện",
     compat: "Dành cho trò chơi làm bằng Ren'Py 7.4 đến 8.6. Ngoài một câu chuyện mẫu ngắn, Narra không kèm sẵn trò chơi nào; bạn tự mang trò chơi của mình tới.",
-    sceneAlt: "Narra lơ lửng trên một thị trấn đang ngủ trong đêm, đọc một cuốn sách phát sáng",
+    price: "{price}, mua một lần",
+    priceNote: "Có đủ mọi tính năng. Gói đăng ký tùy chọn chỉ thêm chủ đề nền động.",
+    sceneAlt: "Narra ló đầu qua mép một chiếc iPhone đang chạy visual novel Ren'Py",
+  },
+  facts: {
+    label: "Tóm tắt",
+    price: "{price}, trả một lần",
+    engines: "Ren'Py 7.4 đến 8.6",
+    icloud: "Đồng bộ bản lưu qua iCloud",
+    tracking: "Không theo dõi",
+    ios: "iOS {version} trở lên",
+  },
+  social: {
+    discord: "Hơn {count} người trong cộng đồng Discord của nhà phát triển",
+    rating: "{rating} sao trên App Store ({count} lượt đánh giá)",
   },
   chapters: {
     arrive: {
@@ -172,6 +186,8 @@ export default {
     supporter: "Theo tháng hoặc theo năm. Gói này mở khóa các chủ đề nền động, và chỉ mở khóa đúng thế thôi.",
     tipsTitle: "Tiền tip",
     tips: "Một lời cảm ơn một lần. Tiền tip không mở khóa gì cả, nhưng có ý nghĩa rất lớn.",
+    priceTitle: "Mua một lần",
+    price: "{price}, chỉ trả một lần. Có đủ mọi tính năng, không cần tài khoản, không quảng cáo.",
     say: "Câu chuyện của mình tạm thời đến đây. Tiếp theo là câu chuyện của bạn.",
     choices: "Giờ làm gì tiếp?",
     faq: "Đọc phần hỏi đáp",

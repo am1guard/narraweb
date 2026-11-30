@@ -1,0 +1,128 @@
+{
+  "fetched": "2026-11-30",
+  "minimumOs": "17.6",
+  "appStore": {
+    "en": {
+      "country": "us",
+      "price": "$5.00",
+      "currency": "USD",
+      "rating": 5,
+      "ratingCount": 1
+    },
+    "tr": {
+      "country": "tr",
+      "price": "₺249,99",
+      "currency": "TRY",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "es": {
+      "country": "es",
+      "price": "6,00 €",
+      "currency": "EUR",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "fr": {
+      "country": "fr",
+      "price": "6,00 €",
+      "currency": "EUR",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "de": {
+      "country": "de",
+      "price": "6,00 €",
+      "currency": "EUR",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "it": {
+      "country": "it",
+      "price": "6,00 €",
+      "currency": "EUR",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "pt": {
+      "country": "br",
+      "price": "R$ 29,90",
+      "currency": "BRL",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "cs": {
+      "country": "cz",
+      "price": "129,00 Kč",
+      "currency": "CZK",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "fa": {
+      "country": "us",
+      "price": "$5.00",
+      "currency": "USD",
+      "rating": 5,
+      "ratingCount": 1
+    },
+    "ru": {
+      "country": "ru",
+      "price": "449,00 ₽",
+      "currency": "RUB",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "ja": {
+      "country": "jp",
+      "price": "¥800",
+      "currency": "JPY",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "ko": {
+      "country": "kr",
+      "price": "￦7,700",
+      "currency": "KRW",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "zh-Hans": {
+      "country": "cn",
+      "price": "¥38.00",
+      "currency": "CNY",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "zh-Hant": {
+      "country": "tw",
+      "price": "NT$150.00",
+      "currency": "TWD",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "ar": {
+      "country": "sa",
+      "price": "SAR 19.99",
+      "currency": "SAR",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "vi": {
+      "country": "vn",
+      "price": "149.000đ",
+      "currency": "VND",
+      "rating": 0,
+      "ratingCount": 0
+    },
+    "la": {
+      "country": "us",
+      "price": "$5.00",
+      "currency": "USD",
+      "rating": 5,
+      "ratingCount": 1
+    }
+  },
+  "discord": {
+    "members": 2891
+  }
+}
