@@ -8,6 +8,7 @@
 //    subset only when the page has characters from it.
 //
 // Usage: npm run assets   (NARRA_APP_DIR=/path/to/Narra if the site isn't inside the app repo)
+//        npm run assets -- icons   (only the given steps: mascots, icons, fonts)
 import { mkdir, readFile, writeFile, copyFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -142,6 +143,12 @@ if (!existsSync(CATALOG)) {
   console.error(`App asset catalog not found at ${CATALOG}. Set NARRA_APP_DIR.`);
   process.exit(1);
 }
-await mascots();
-await icons();
-await fonts();
+const steps = { mascots, icons, fonts };
+const wanted = process.argv.slice(2);
+for (const name of wanted) {
+  if (!steps[name]) {
+    console.error(`Unknown step "${name}". Steps: ${Object.keys(steps).join(", ")}`);
+    process.exit(1);
+  }
+}
+for (const name of wanted.length ? wanted : Object.keys(steps)) await steps[name]();
